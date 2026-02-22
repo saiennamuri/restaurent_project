@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DST Royal Dine</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: url("{{ url_for('static', filename='images/bg.jpg') }}") no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .overlay {
+            background: rgba(0,0,0,0.7);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        .title-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .logo {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            box-shadow: 0px 0px 15px gold;
+        }
+
+        .title {
+            font-family: 'Playfair Display', serif;
+            font-size: 55px;
+            font-weight: bold;
+            color: gold;
+            text-shadow: 3px 3px 15px black;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .subheading {
+            font-size: 20px;
+            color: #ffc107;
+            margin-top: 10px;
+            margin-bottom: 35px;
+            letter-spacing: 2px;
+        }
+
+        .btn-custom {
+            padding: 12px 40px;
+            font-size: 20px;
+            border-radius: 40px;
+            margin: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-customer {
+            background-color: #28a745;
+            color: white;
+            border: none;
+        }
+
+        .btn-customer:hover {
+            background-color: #218838;
+            transform: scale(1.08);
+        }
+
+        .btn-management {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+        }
+
+        .btn-management:hover {
+            background-color: #bb2d3b;
+            transform: scale(1.08);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <!-- Logo + Title -->
+    <div class="title-container">
+        <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo">
+        <h1 class="title">DST ROYAL DINE</h1>
+    </div>
+
+    <!-- Subheading -->
+    <div class="subheading">
+        Taste the Royal Experience
+    </div>
+
+    <!-- Buttons -->
+    <div>
+ <a href="/customer" onclick="playWelcome(event)" class="btn btn-customer btn-custom">
+    🍽 Customer
+</a>
+
+
+        <a href="/admin" class="btn btn-management btn-custom">
+            🔐 Management
+        </a>
+    </div>
+
+</div>
+<audio id="welcomeSound" preload="auto">
+    <source src="{{ url_for('static', filename='sounds/welcome.mp3') }}" type="audio/mpeg">
+</audio>
+
+<script>
+function playWelcome(event) {
+    event.preventDefault();
+
+    var audio = document.getElementById("welcomeSound");
+
+    audio.play();
+
+    // When audio finishes completely
+    audio.onended = function() {
+        window.location.href = "/customer";
+    };
+}
+</script>
+
+
+
+</body>
+</html>

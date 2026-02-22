@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Details - DST Royal Dine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #141e30, #243b55);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .form-box {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            width: 400px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        .form-title {
+            text-align: center;
+            font-weight: bold;
+            color: #dc3545;
+            margin-bottom: 25px;
+        }
+
+        .btn-custom {
+            width: 100%;
+            padding: 10px;
+            font-size: 18px;
+            border-radius: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h3 class="form-title">Welcome to DST Royal Dine</h3>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">Customer Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" name="phone" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-danger btn-custom">
+            Continue to Menu →
+        </button>
+    </form>
+</div>
+
+</body>
+</html>

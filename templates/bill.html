@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill - DST Royal Dine</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .bill-container {
+            max-width: 750px;
+            margin: 60px auto;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(0,0,0,0.3);
+        }
+
+        .restaurant-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 28px;
+            color: #dc3545;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .btn-pay {
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 30px;
+            margin: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="bill-container">
+
+    <div class="restaurant-title">
+        🍽 DST ROYAL DINE RESTAURENT
+    </div>
+    <hr>
+
+    <p><strong>Customer Name:</strong> {{ name }}</p>
+
+    <table class="table table-striped table-bordered text-center mt-4">
+        <thead class="table-dark">
+            <tr>
+                <th>Item</th>
+                <th>Price (₹)</th>
+                <th>Qty</th>
+                <th>Subtotal (₹)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in items %}
+            <tr>
+                <td>{{ item.item_name }}</td>
+                <td>{{ item.price }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.subtotal }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="summary-box mt-4 text-end">
+        <p><strong>Total:</strong> ₹ {{ total }}</p>
+        <p><strong>GST (5%):</strong> ₹ {{ gst }}</p>
+        <h4><strong>Grand Total:</strong> ₹ {{ grand_total }}</h4>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/qr" class="btn btn-success btn-pay">
+            💳 Pay Using QR
+        </a>
+
+        <a href="/thankyou" class="btn btn-secondary btn-pay">
+            🏦 Pay At Counter
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
